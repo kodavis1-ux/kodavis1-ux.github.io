@@ -1,0 +1,119 @@
+
+/* =========================
+   style.css for Aggie Live Wire
+   Theme: Aggie Blue (#003366) & Aggie Gold (#F2A900)
+   This file contains styles for header, nav, main, footer, forms, gallery and responsive grid.
+   ========================= */
+
+/* Reset & base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #333333;
+  background: #f5f6f8;
+  line-height: 1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Color variables (simulated) */
+/* Aggie Blue: #003366  Aggie Gold: #F2A900 */
+:root {
+  --blue: #003366;
+  --gold: #F2A900;
+  --white: #ffffff;
+  --muted: #e9ecef;
+}
+
+/* Header & Navigation */
+header {
+  background: var(--blue);
+  color: var(--white);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo img { height: 56px; width: auto; border-radius: 6px; border: 2px solid var(--gold); }
+.branding { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.6px; }
+nav ul { list-style: none; display: flex; gap: 12px; }
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+nav a:hover { background: rgba(242,169,0,0.15); color: var(--gold); }
+nav a.active { background: rgba(255,255,255,0.08); box-shadow: inset 0 -2px 0 rgba(255,255,255,0.06); }
+
+/* Main layout */
+.container { max-width: 1100px; margin: 26px auto; padding: 0 16px; }
+.hero {
+  background: linear-gradient(90deg, rgba(0,51,102,0.95), rgba(0,51,102,0.85));
+  color: var(--white);
+  padding: 26px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 18px;
+  align-items: center;
+}
+.hero h2 { font-size: 1.9rem; margin-bottom: 8px; }
+.hero p { font-size: 1rem; opacity: 0.95; }
+.hero .hero-image { border-radius: 10px; overflow: hidden; border: 6px solid var(--gold); }
+
+/* Quick links */
+.quick-links { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.quick-links a {
+  background: var(--gold);
+  color: var(--blue);
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(3,3,3,0.08);
+}
+
+/* Sections */
+section.card { background: var(--white); padding: 18px; border-radius: 10px; margin-top: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+.events-list li { margin-bottom: 8px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.gallery-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 4px solid var(--gold); }
+
+/* Forms */
+form { display: grid; gap: 10px; }
+input[type="text"], input[type="email"], textarea {
+  padding: 10px; border-radius: 6px; border: 1px solid #d0d7de; background: #fff;
+}
+button.primary {
+  background: var(--gold); color: var(--blue); padding: 10px 16px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer;
+}
+button.primary:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+/* Footer */
+footer {
+  margin-top: 26px;
+  background: var(--blue); color: var(--white);
+  padding: 18px;
+  text-align: center;
+  border-top: 4px solid var(--gold);
+}
+.footer-links a { color: var(--white); text-decoration: underline; margin: 0 6px; }
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  nav ul { flex-direction: column; gap: 6px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+}
